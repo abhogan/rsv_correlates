@@ -58,7 +58,7 @@ RR_combined <- ggarrange(inf_RR, inf_leg,
 
 RR_combined
 
-ggsave("figures/correlates_model_fit/FigureS4.png", height = 7, width = 12)
+ggsave("figures/correlates_model_fit/FigureS5.png", height = 7, width = 12)
 
 EFF_combined <- ggarrange(inf_EFF, inf_leg,
                          adult_EFF, adult_leg,
