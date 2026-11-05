@@ -1,4 +1,4 @@
-# Run through all code in "driver_publish.R" first - before stepping through this code
+# Run all code in "driver_publish.R" first - before stepping through this code
 
 # ABSTRACT
 mod2_infants <- readRDS("models/infants_mod2_varyslope_REML.rds")

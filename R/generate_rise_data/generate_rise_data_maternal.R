@@ -98,7 +98,7 @@ dat_sub_0 <- filter(dat_maternal, Time_d %in% c(0,1), Treatment_group == "drug")
          Value_lower_t0 = (Value_lower),
          Value_upper_t0 = (Value_upper),
          Time0_row_id = Row_id) %>%
-  mutate(Time0_row_id = as.numeric(Time0_row_id))
+  mutate(Time0_row_id = suppressWarnings(as.numeric(Time0_row_id)))
 
 # fold rise relative to placebo
 dat_sub_placebo <- filter(dat_maternal, Treatment_group == "placebo") %>%
@@ -107,7 +107,7 @@ dat_sub_placebo <- filter(dat_maternal, Treatment_group == "placebo") %>%
          Value_lower_placebo = (Value_lower),
          Value_upper_placebo = (Value_upper),
          Placebo_row_id = Row_id) %>%
-  mutate(Placebo_row_id = as.numeric(Placebo_row_id))
+  mutate(Placebo_row_id = suppressWarnings(as.numeric(Placebo_row_id)))
 
 ###################################################################
 # combine data on fold rise relative to placebo and time0
@@ -210,7 +210,7 @@ isquared <- NULL
 sigma2 <- NULL
 drug_name <- unique(dat_foldrise_correlates$Drug)
 
-for (i in c(1:3)){
+for (i in c(2:3)){
   dr <- drug_name[i]
   mod_out <- rma.mv(rel_value,
                     var,
@@ -231,16 +231,16 @@ for (i in c(1:3)){
                                      sigma2 = round(mod_out$sigma2, 3)))
 }
 
-# for (i in c(1)){
-#   dr <- drug_name[i]
-#   temp <- filter(dat_foldrise_correlates, Drug == dr) %>%
-#     select(Drug, rel_value, Ab_upper, Ab_lower) %>%
-#     mutate(rel_value = 10^rel_value,
-#            Ab_upper = 10^Ab_upper,
-#            Ab_lower = 10^Ab_lower)
-#
-#   pooled_results <- rbind(pooled_results, temp)
-# }
+for (i in c(1)){
+  dr <- drug_name[i]
+  temp <- filter(dat_foldrise_correlates, Drug == dr) %>%
+    select(Drug, rel_value, Ab_upper, Ab_lower) %>%
+    mutate(rel_value = 10^rel_value,
+           Ab_upper = 10^Ab_upper,
+           Ab_lower = 10^Ab_lower)
+
+  pooled_results <- rbind(pooled_results, temp)
+}
 
 
 pooled_results_out <- pooled_results %>%

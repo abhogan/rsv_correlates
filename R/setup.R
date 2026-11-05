@@ -33,6 +33,5 @@ dir.create("results")
 dir.create("results/model_fits")
 dir.create("results/multiple_imputation")
 dir.create("figures/correlates_model_fit/adults")
-dir.create("R/forest_plots")
-dir.create("R/forest_plots/temp")
+
 

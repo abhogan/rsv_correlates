@@ -87,11 +87,8 @@ dat <- dat_ab_raw %>%
   # filter R18 as no time 0 in maternal group
   filter(Study_number != "R18")
 
+#write_csv(select(dat, Row_id), "temp/child_ab.csv")
 
-#write_csv(select(dat, Row_id), "child_ab.csv")
-
-
-#write_csv(select(dat, Row_id), "child_ab.csv")
 drug_dose_type <- select(dat, Drug, Drug_dose, Drug_dose_type) %>%
   unique() %>%
   filter(!is.na(Drug_dose))
@@ -109,10 +106,10 @@ dat_sub_0 <- filter(dat, Time_d == 0, Treatment_group == "drug") %>%
          Value_lower_t0 = Value_lower,
          Value_upper_t0 = Value_upper,
          Time0_row_id = Row_id) %>%
-  mutate(Time0_row_id = as.numeric(Time0_row_id))
+  mutate(Time0_row_id = suppressWarnings(as.numeric(Time0_row_id)))
 
 dat_new <- dat %>%
-  mutate(Time0_row_id = as.numeric(Time0_row_id)) %>%
+  mutate(Time0_row_id = suppressWarnings(as.numeric(Time0_row_id))) %>%
   left_join(dat_sub_0) %>%
   # fold rise relative to drug at time 0
   mutate(rel_value = value_log10 - value_t0_log10) %>%

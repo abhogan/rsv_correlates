@@ -110,7 +110,7 @@ dat_sub_0 <- filter(dat_general, Time_d %in% c(0,1), Treatment_group == "drug") 
          Value_lower_t0 = (Value_lower),
          Value_upper_t0 = (Value_upper),
          Time0_row_id = Row_id) %>%
-  mutate(Time0_row_id = as.numeric(Time0_row_id))
+  mutate(Time0_row_id = suppressWarnings(as.numeric(Time0_row_id)))
 
 # fold rise relative to placebo
 dat_sub_placebo <- filter(dat_general, Treatment_group == "placebo") %>%
@@ -119,14 +119,14 @@ dat_sub_placebo <- filter(dat_general, Treatment_group == "placebo") %>%
          Value_lower_placebo = (Value_lower),
          Value_upper_placebo = (Value_upper),
          Placebo_row_id = Row_id) %>%
-  mutate(Placebo_row_id = as.numeric(Placebo_row_id))
+  mutate(Placebo_row_id = suppressWarnings(as.numeric(Placebo_row_id)))
 
 ###################################################################
 # combine data on fold rise relative to placebo and time0
 dat_foldrise <- dat_general %>%
   filter(Time_d != 0, Time_d != 1, Time_d <= 60, Treatment_group != "placebo") %>%
   mutate(Time0_row_id = as.numeric(Time0_row_id),
-         Placebo_row_id = as.numeric(Placebo_row_id),
+         Placebo_row_id = suppressWarnings(as.numeric(Placebo_row_id)),
          Dose_simple = as.numeric(Dose_simple)) %>%
   select(Row_id,
          Study_number_ab,

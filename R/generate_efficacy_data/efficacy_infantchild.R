@@ -79,7 +79,7 @@ dat_efficacy <- dat_efficacy_raw %>%
 
 write_csv(dat_efficacy, "data/infantchild_efficacy_cleaned.csv")
 
-#write_csv(select(dat_efficacy, Row_id), "efficacy_child.csv")
+#write_csv(select(dat_efficacy, Row_id), "temp/efficacy_child.csv")
 
 ###################################################################
 # prepare dataframe for metafor

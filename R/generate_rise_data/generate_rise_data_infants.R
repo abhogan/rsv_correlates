@@ -92,6 +92,8 @@ dat <- transform_to_log10(dat)
 # calculate relative to placebo at t0
 dat$rel_placebo_t0_log10 <- dat$value_log10 - dat$placebo_value_t0_log10
 
+write_csv(select(dat, Row_id), "infants_ab.csv")
+
 ###################################################################
 # fold rise relative to time 0
 dat_sub_0 <- filter(dat, Time_d %in% c(0,1), Treatment_group == "drug") %>%
@@ -100,7 +102,7 @@ dat_sub_0 <- filter(dat, Time_d %in% c(0,1), Treatment_group == "drug") %>%
          Value_lower_t0 = (Value_lower),
          Value_upper_t0 = (Value_upper),
          Time0_row_id = Row_id) %>%
-  mutate(Time0_row_id = as.numeric(Time0_row_id))
+  mutate(Time0_row_id = suppressWarnings(as.numeric(Time0_row_id)))
 
 # fold rise relative to placebo
 dat_sub_placebo <- filter(dat, Treatment_group == "placebo") %>%
@@ -109,7 +111,7 @@ dat_sub_placebo <- filter(dat, Treatment_group == "placebo") %>%
          Value_lower_placebo = (Value_lower),
          Value_upper_placebo = (Value_upper),
          Placebo_row_id = Row_id) %>%
-  mutate(Placebo_row_id = as.numeric(Placebo_row_id))
+  mutate(Placebo_row_id = suppressWarnings(as.numeric(Placebo_row_id)))
 
 ###################################################################
 # combine data on fold rise relative to placebo and time0
@@ -117,7 +119,7 @@ dat_foldrise <- dat %>%
   filter(Treatment_group != "placebo") %>%
   # for maternal vaccination infants, want fold-rise relative to placebo at time 0 only
   filter((Drug_group_2 == "maternal vaccine" & Age_class == "infants" & Time_rel_to == "birth" & Time_d == 0) | (Drug_group_2 %in% c("monoclonal", "child vaccine"))) %>%
-  mutate(Time0_row_id = as.numeric(Time0_row_id),
+  mutate(Time0_row_id = suppressWarnings(as.numeric(Time0_row_id)),
          Placebo_row_id = as.numeric(Placebo_row_id),
          Dose_simple = as.numeric(Dose_simple)) %>%
   select(Row_id,
@@ -166,11 +168,6 @@ dat_foldrise <- dat %>%
          Value_upper_placebo_temp = if_else(!is.na(placebo_value_log10), Value_upper_placebo, Value_upper_t0),
          Value_placebo_temp = if_else(!is.na(placebo_value_log10), placebo_value_log10, value_t0_log10))%>%
   select(Row_id, Study_number, First_author, Pharma, Drug, Drug_group,Drug_dose, Drug_dose_type, Drug_group_2, Dose_simple, Age_class, Dose_group, Dose_name,Ab_type_group, Ab_type_group_2, Subjects, Time_d, value_log10, value_t0_log10, rel_value, Value_placebo_temp, Value_lower_placebo_temp, Value_upper_placebo_temp, Value_lower, Value_upper) %>%
-  # # convert to log scale
-  # mutate(Value_lower_placebo_temp = log10(as.numeric(Value_lower_placebo_temp)),
-  #        Value_upper_placebo_temp = log10(as.numeric(Value_upper_placebo_temp)),
-  #        Value_lower = log10(Value_lower),
-  #        Value_upper = log10(Value_upper)) %>%
   # calculate upper and lower bounds on fold rise of Ab titre
   mutate(placebo_sd = (Value_upper_placebo_temp - Value_placebo_temp)/1.96,
          Value_sd = (Value_upper - value_log10)/1.96,

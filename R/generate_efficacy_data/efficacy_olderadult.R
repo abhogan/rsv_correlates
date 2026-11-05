@@ -48,6 +48,8 @@ dat_efficacy_cleaned <- dat_efficacy_raw %>%
   filter(Display_forest_plot == "Y") %>%
   left_join(metadata,by = join_by(Study_number, First_author))
 
+#write_csv(select(dat_efficacy_cleaned, Row_id), "temp/efficacy_adult.csv")
+
 # Calculate relative risk
 # apply density correction to add 0.5 to all groups within a study if events is 0
 dat_efficacy <- dat_efficacy_cleaned %>%
