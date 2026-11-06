@@ -90,12 +90,12 @@ print(paste0("With both neuts and binding: ", x))
 print(paste0("Proportion with IgG>neuts: ", round(x/populations,2)))
 print(binom.test(x = 32, n = 38, p = 0.5, alternative = "two.sided"))
 
-hist(dat_all$difference)
-describe((dat_all$difference))
-boxplot(dat_all$difference)
-qqnorm(dat_all$difference)
-qqline(dat_all$difference)
-
-#wilcox_result <- stats::wilcox.test(dat_all$IgG, dat_all$neutralising, paired = TRUE, alternative = "two.sided", conf.int  = T)
-#print(wilcox_result)
+# hist(dat_all$difference)
+# describe((dat_all$difference))
+# boxplot(dat_all$difference)
+# qqnorm(dat_all$difference)
+# qqline(dat_all$difference)
+#
+# #wilcox_result <- stats::wilcox.test(dat_all$IgG, dat_all$neutralising, paired = TRUE, alternative = "two.sided", conf.int  = T)
+# #print(wilcox_result)
 

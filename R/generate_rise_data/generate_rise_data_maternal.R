@@ -150,8 +150,6 @@ dat_foldrise <- dat_maternal %>%
   # only keep first measurement at least 7 days after vaccination
   filter(Time_d >= 6) %>%
   filter(Time_d == min(Time_d)) %>%
-
-  #filter(fold_rise_rel_placebo_log10 == max(fold_rise_rel_placebo_log10, na.rm = T)) %>%
   ungroup() %>%
   # rename
   mutate(rel_value = fold_rise_rel_placebo_log10) %>%

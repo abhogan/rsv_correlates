@@ -81,4 +81,4 @@ source("R/correlates_analysis/olderadults_join_data_IgG.R")
 source("R/correlates_analysis/olderadults_metafor_IgG.R")
 source("R/correlates_analysis/olderadults_metafor_plots_IgG.R")
 
-source("R/produce_figures/neuts_IgG_comparison.R")
+source("R/produce_figures/create_Fig4_IgG.R")
