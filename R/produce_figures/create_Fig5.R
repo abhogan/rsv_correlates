@@ -132,7 +132,7 @@ for (use_ratio in c("RR")){
     theme(legend.box = "vertical") +
     theme(plot.margin = margin(t = 10, unit = "mm"))
   ggsave(glue("figures/correlates_model_fit/Figure5_{use_ratio}.png"), height = 7, width = 12)
-  ggsave(glue("figures/correlates_model_fit/Figure5_{use_ratio}.pdf"), height = 7, width = 12)
+  ggsave(glue("Figure5_{use_ratio}.pdf"), height = 7, width = 12)
 }
 
 ################################################################

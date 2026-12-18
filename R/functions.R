@@ -212,8 +212,8 @@ create_RR_plot_adults <- function(data, preds){
   minab <- min(data$rel_value)
 
   plot <- ggplot() +
-    geom_errorbarh(data = data, aes(y = RR, xmin = Ab_lower, xmax = Ab_upper, col = Pharma), height = 0.05) +
-    geom_errorbar(data = data, aes(x = rel_value, ymax = exp(RR_upper), ymin = exp(RR_lower), col = Pharma), width = 0.1) +
+    geom_errorbarh(data = data, aes(y = RR, xmin = Ab_lower, xmax = Ab_upper, col = Drug), height = 0.05) +
+    geom_errorbar(data = data, aes(x = rel_value, ymax = exp(RR_upper), ymin = exp(RR_lower), col = Drug), width = 0.1) +
    #geom_line(data = preds, aes(x = 10^log10Ab, y = exp(pred)), size = 1) +
 
     geom_line(data = filter(preds, rel_value < maxab, rel_value >minab), aes(x = rel_value, y = exp(pred)), size = 1) +
@@ -223,7 +223,7 @@ create_RR_plot_adults <- function(data, preds){
     geom_line(data = filter(preds,rel_value < minab), aes(x = rel_value, y = exp(pred)), size = 1, linetype = "dotted") +
 
     geom_ribbon(data = preds, aes(x = rel_value, ymin = exp(ci.lb), ymax = exp(ci.ub)), fill="grey", size = .1, alpha = .4) +
-    geom_point(data = data, aes(x = rel_value, y = RR, col = Pharma), size = 5, shape = 18) +
+    geom_point(data = data, aes(x = rel_value, y = RR, col = Drug), size = 5, shape = 18) +
     facet_grid(~Classification) +
     labs(x = "antibody fold-rise", y = "relative risk", col = "product") +
     th +
@@ -243,15 +243,15 @@ create_eff_plot_adults <- function(data, preds){
   minab <- min(data$rel_value)
 
     plot <- ggplot() +
-    geom_errorbarh(data = data, aes(y = 1-RR, xmin = Ab_lower, xmax = Ab_upper, col = Pharma), height = 0.05) +
-    geom_errorbar(data = data, aes(x = 10^log10Ab, ymax = 1-exp(RR_upper), ymin = 1-exp(RR_lower), col = Pharma), width = 0.1) +
+    geom_errorbarh(data = data, aes(y = 1-RR, xmin = Ab_lower, xmax = Ab_upper, col = Drug), height = 0.05) +
+    geom_errorbar(data = data, aes(x = 10^log10Ab, ymax = 1-exp(RR_upper), ymin = 1-exp(RR_lower), col = Drug), width = 0.1) +
     # geom_line(data = preds, aes(x = 10^log10Ab, y = 1-exp(pred)), size = 1) +
       geom_line(data = filter(preds, rel_value < maxab, rel_value >minab), aes(x = rel_value, y = 1-exp(pred)), size = 1) +
       geom_line(data = filter(preds, rel_value > maxab ), aes(x = rel_value, y = 1-exp(pred)), size = 1, linetype = "dotted") +
       geom_line(data = filter(preds, rel_value < minab), aes(x = rel_value, y = 1-exp(pred)), size = 1, linetype = "dotted") +
 
     geom_ribbon(data = preds, aes(x = rel_value, ymin = 1-exp(ci.lb), ymax = 1-exp(ci.ub)), fill="grey", size = .1, alpha = .4) +
-    geom_point(data = data, aes(x = rel_value, y = 1-RR, col = Pharma), size = 5, shape = 18) +
+    geom_point(data = data, aes(x = rel_value, y = 1-RR, col = Drug), size = 5, shape = 18) +
     facet_grid(~Classification) +
     labs(x = "antibody fold-rise", y = "efficacy", col = "product") +
     th +

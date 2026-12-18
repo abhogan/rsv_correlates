@@ -71,3 +71,6 @@ EFF_combined <- ggarrange(inf_EFF, inf_leg,
 EFF_combined
 
 ggsave("figures/correlates_model_fit/Figure4.png", height = 7, width = 12)
+
+
+ggsave("Figure4.pdf", height = 7, width = 12, device = cairo_pdf)

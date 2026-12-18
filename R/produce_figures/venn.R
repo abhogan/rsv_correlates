@@ -22,3 +22,4 @@ p2
 ggarrange(p1, p2, nrow= 1, labels = c("A","B"), font.label = list(size = 18 ), widths = c(1.3,1))
 
 ggsave("figures/venn_diagram.png", height = 5, width = 10)
+ggsave("Figure1.pdf", height = 5, width = 10)

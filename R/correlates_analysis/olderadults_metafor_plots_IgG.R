@@ -11,7 +11,7 @@ dat_RR <- readRDS("models/adults_metafor_mod_datRR_IgG.rds") %>%
   mutate(Classification_3 = factor(tolower(Classification_3), levels = sev_levels)) %>%
   arrange(Classification_3)
 
-###########################################################
+  ###########################################################
 # read in models
 mod1 <- readRDS("models/adults_mod1_singleslope_singleint_REML_IgG.rds")
 mod2 <- readRDS("models/adults_mod2_varyslope_REML_IgG.rds")
